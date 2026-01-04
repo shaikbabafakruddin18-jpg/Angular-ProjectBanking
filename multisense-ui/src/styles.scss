@@ -1,0 +1,48 @@
+/* Global Styles */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+}
+
+.navbar {
+    background-color: #34495e;
+    color: white;
+    padding: 0 20px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+
+    .brand {
+        font-size: 20px;
+        font-weight: bold;
+        margin-right: 40px;
+    }
+
+    .links {
+        display: flex;
+        gap: 20px;
+
+        a {
+            color: #bdc3c7;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+
+            &:hover {
+                color: white;
+            }
+
+            &.active {
+                color: white;
+                border-bottom: 2px solid #3498db;
+            }
+        }
+    }
+}
+
+.main-content {
+    padding: 0;
+}

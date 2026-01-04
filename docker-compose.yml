@@ -1,0 +1,95 @@
+services:
+  # Database
+  mysql-db:
+    image: mysql:8.0
+    container_name: mysql-db
+    environment:
+      MYSQL_ROOT_PASSWORD: babashaik1996
+      MYSQL_DATABASE: device_db
+    ports:
+      - "3307:3306" # Mapped to 3307 to avoid conflict with local MySQL
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./init-scripts:/docker-entrypoint-initdb.d
+    networks:
+      - multisense-net
+
+  # Service 1: Discovery (Eureka)
+  discovery-service:
+    build: ./discovery-service
+    container_name: discovery-service
+    ports:
+      - "8761:8761"
+    networks:
+      - multisense-net
+
+  # Service 2: Device Service
+  device-service:
+    build: ./device-service
+    container_name: device-service
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql-db:3306/device_db?createDatabaseIfNotExist=true&useSSL=false
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discovery-service:8761/eureka/
+    depends_on:
+      - mysql-db
+      - discovery-service
+    networks:
+      - multisense-net
+
+  # Service 3: User Service
+  user-service:
+    build: ./user-service
+    container_name: user-service
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql-db:3306/user_db?createDatabaseIfNotExist=true&useSSL=false
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discovery-service:8761/eureka/
+    depends_on:
+      - mysql-db
+      - discovery-service
+    networks:
+      - multisense-net
+
+  # Service 4: Data Service
+  data-service:
+    build: ./data-service
+    container_name: data-service
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql-db:3306/data_db?createDatabaseIfNotExist=true&useSSL=false
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discovery-service:8761/eureka/
+    depends_on:
+      - mysql-db
+      - discovery-service
+    networks:
+      - multisense-net
+
+  # Service 5: API Gateway
+  api-gateway:
+    build: ./api-gateway
+    container_name: api-gateway
+    ports:
+      - "8080:8080"
+    environment:
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://discovery-service:8761/eureka/
+    depends_on:
+      - discovery-service
+      - device-service
+    networks:
+      - multisense-net
+
+  # Frontend
+  multisense-ui:
+    build: ./multisense-ui
+    container_name: multisense-ui
+    ports:
+      - "80:80"
+    depends_on:
+      - api-gateway
+    networks:
+      - multisense-net
+
+volumes:
+  mysql-data:
+
+networks:
+  multisense-net:
+    driver: bridge

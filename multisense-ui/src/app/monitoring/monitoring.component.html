@@ -1,0 +1,51 @@
+<div class="monitoring-container">
+    <h1>Real-time Monitoring</h1>
+
+    <div class="controls">
+        <label>Select Device:</label>
+        <select [(ngModel)]="selectedDeviceId" (change)="onDeviceSelect()" class="device-select">
+            <option [ngValue]="null">-- Select a Device --</option>
+            <option *ngFor="let device of devices" [ngValue]="device.id">
+                {{ device.name }} ({{ device.status }})
+            </option>
+        </select>
+    </div>
+
+    <div class="monitor-display" *ngIf="selectedDeviceId">
+        <div class="current-reading" *ngIf="readings.length > 0">
+            <h2>Current Value</h2>
+            <div class="value-box">
+                <span class="value">{{ readings[0].value | number:'1.2-2' }}</span>
+                <span class="unit">{{ readings[0].unit }}</span>
+            </div>
+            <p class="type">{{ readings[0].readingType }}</p>
+            <p class="time">Last Updated: {{ readings[0].timestamp | date:'medium' }}</p>
+        </div>
+
+        <div class="history-table">
+            <h3>History</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>Type</th>
+                        <th>Value</th>
+                        <th>Unit</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let reading of readings">
+                        <td>{{ reading.timestamp | date:'mediumTime' }}</td>
+                        <td>{{ reading.readingType }}</td>
+                        <td>{{ reading.value | number:'1.2-2' }}</td>
+                        <td>{{ reading.unit }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div *ngIf="!selectedDeviceId" class="empty-state">
+        <p>Please select a device to view live data.</p>
+    </div>
+</div>

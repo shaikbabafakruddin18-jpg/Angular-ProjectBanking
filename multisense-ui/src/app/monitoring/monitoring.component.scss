@@ -1,0 +1,72 @@
+.monitoring-container {
+  padding: 20px;
+}
+
+.controls {
+  margin-bottom: 24px;
+  
+  label { margin-right: 12px; font-weight: 500; }
+  
+  .device-select {
+    padding: 8px;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+    min-width: 200px;
+  }
+}
+
+.monitor-display {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 24px;
+}
+
+.current-reading {
+  background: white;
+  padding: 24px;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  text-align: center;
+  height: fit-content;
+
+  h2 { margin-top: 0; color: #666; font-size: 16px; }
+
+  .value-box {
+    margin: 20px 0;
+    
+    .value { font-size: 48px; font-weight: bold; color: #2196f3; }
+    .unit { font-size: 24px; color: #999; margin-left: 8px; }
+  }
+
+  .time { font-size: 12px; color: #aaa; margin-top: 20px; }
+}
+
+.history-table {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  overflow: hidden;
+
+  h3 { padding: 16px; margin: 0; background: #f8f9fa; border-bottom: 1px solid #eee; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+
+    th, td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+    
+    th { color: #666; font-weight: 500; }
+  }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 48px;
+  background: #f0f0f0;
+  border-radius: 8px;
+  color: #666;
+}

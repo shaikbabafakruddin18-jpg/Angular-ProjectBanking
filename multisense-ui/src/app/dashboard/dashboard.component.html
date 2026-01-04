@@ -1,0 +1,45 @@
+<div class="dashboard-container">
+  <h1>Multisense Dashboard</h1>
+  
+  <div class="stats-grid">
+    <div class="stat-card online">
+      <h2>Online Devices</h2>
+      <p class="count">{{ onlineCount }}</p>
+    </div>
+    <div class="stat-card offline">
+      <h2>Offline Devices</h2>
+      <p class="count">{{ offlineCount }}</p>
+    </div>
+    <div class="stat-card total">
+      <h2>Total Devices</h2>
+      <p class="count">{{ devices.length }}</p>
+    </div>
+  </div>
+
+  <div class="recent-devices">
+    <h2>Recent Devices</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Status</th>
+          <th>IP Address</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let device of devices">
+          <td>{{ device.name }}</td>
+          <td>{{ device.type }}</td>
+          <td>
+            <span [class.status-online]="device.status === 'ONLINE'" 
+                  [class.status-offline]="device.status === 'OFFLINE'">
+              {{ device.status }}
+            </span>
+          </td>
+          <td>{{ device.ipAddress }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

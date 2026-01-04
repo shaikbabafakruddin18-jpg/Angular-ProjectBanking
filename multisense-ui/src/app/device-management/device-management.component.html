@@ -1,0 +1,112 @@
+<div class="management-container">
+    <div class="page-header">
+        <h1>Device Management</h1>
+        <p>Manage your fleet of connected devices</p>
+    </div>
+
+    <div class="layout">
+        <!-- List Panel -->
+        <div class="list-panel card">
+            <div class="panel-header">
+                <h2>All Devices</h2>
+                <div class="actions">
+                    <button (click)="loadDevices()" class="btn-icon" title="Refresh">↻</button>
+                    <button (click)="onCancel()" class="btn-primary">+ Add New</button>
+                </div>
+            </div>
+
+            <div class="device-list">
+                <div *ngIf="devices.length === 0" class="empty-state">
+                    No devices found. Add one to get started.
+                </div>
+
+                <div *ngFor="let device of devices" class="device-item"
+                    [class.selected]="selectedDevice.id === device.id" (click)="onSelect(device)">
+                    <div class="device-icon" [ngClass]="device.status.toLowerCase()">
+                        <svg *ngIf="device.type === 'TypeA'" xmlns="http://www.w3.org/2000/svg" height="24"
+                            viewBox="0 -960 960 960" width="24">
+                            <path
+                                d="M480-80q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm0-400Zm-40-280v200h-80v-200h80Zm40 280q17 0 28.5-11.5T520-520q0-17-11.5-28.5T480-560q-17 0-28.5 11.5T440-520q0 17 11.5 28.5T480-480Z" />
+                        </svg>
+                        <svg *ngIf="device.type !== 'TypeA'" xmlns="http://www.w3.org/2000/svg" height="24"
+                            viewBox="0 -960 960 960" width="24">
+                            <path
+                                d="M480-120 200-272v-240L40-600l440-240 440 240-160 88v240L480-120Zm0-176 160-89v-151l-160 88v152Zm20-338 152-84-152-82-152 82 152 84Zm-180 249 120-66v-151l-120 64v153Z" />
+                        </svg>
+                    </div>
+                    <div class="device-info">
+                        <span class="name">{{ device.name }}</span>
+                        <span class="meta">{{ device.type }} • {{ device.ipAddress }}</span>
+                    </div>
+                    <div class="device-status">
+                        <span class="badge" [ngClass]="device.status.toLowerCase()">{{ device.status }}</span>
+                    </div>
+                    <button (click)="onDelete(device.id); $event.stopPropagation()" class="btn-delete-icon"
+                        title="Delete">
+                        <svg xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 -960 960 960" width="20">
+                            <path
+                                d="M280-120q-33 0-56.5-23.5T200-200v-520h-40v-80h200v-40h240v40h200v80h-40v520q0 33-23.5 56.5T680-120H280Zm400-600H280v520h400v-520ZM360-280h80v-360h-80v360Zm160 0h80v-360h-80v360ZM280-720v520-520Z" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Editor Panel -->
+        <div class="editor-panel card">
+            <div class="panel-header">
+                <h2>{{ isEditing ? 'Edit Device' : 'New Device' }}</h2>
+            </div>
+
+            <form (ngSubmit)="onSave()" #deviceForm="ngForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="name">Device Name *</label>
+                        <input type="text" id="name" required [(ngModel)]="selectedDevice.name" name="name"
+                            class="form-control" placeholder="e.g. SmartMeter-01">
+                        <div *ngIf="deviceForm.submitted && !selectedDevice.name" class="error-text">Name is required
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="type">Device Type *</label>
+                        <select id="type" required [(ngModel)]="selectedDevice.type" name="type" class="form-control">
+                            <option value="" disabled>Select Type</option>
+                            <option value="TypeA">Type A (Voltage Meter)</option>
+                            <option value="TypeB">Type B (Sensor Hub)</option>
+                            <option value="TypeC">Type C (Controller)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="status">Status</label>
+                        <select id="status" [(ngModel)]="selectedDevice.status" name="status" class="form-control">
+                            <option value="ONLINE">🟢 ONLINE</option>
+                            <option value="OFFLINE">🔴 OFFLINE</option>
+                            <option value="MAINTENANCE">🟡 MAINTENANCE</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="ip">IP Address</label>
+                        <input type="text" id="ip" [(ngModel)]="selectedDevice.ipAddress" name="ipAddress"
+                            class="form-control" placeholder="192.168.1.x">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="config">Configuration</label>
+                        <textarea id="config" [(ngModel)]="selectedDevice.configuration" name="configuration"
+                            class="form-control" rows="4" placeholder='{"interval": 5000}'></textarea>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" (click)="onCancel()" class="btn-ghost">Cancel</button>
+                    <button type="submit" class="btn-primary btn-wide" [disabled]="!deviceForm.form.valid">
+                        {{ isEditing ? 'Update Device' : 'Create Device' }}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

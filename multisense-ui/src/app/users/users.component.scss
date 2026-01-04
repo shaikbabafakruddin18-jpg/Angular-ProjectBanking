@@ -1,0 +1,115 @@
+.users-container {
+    padding: 20px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+
+    h1 {
+        margin: 0;
+    }
+}
+
+.btn-primary {
+    background: #2196f3;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.user-form {
+    background: white;
+    padding: 24px;
+    border-radius: 8px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+    h2 {
+        margin-top: 0;
+        font-size: 18px;
+        margin-bottom: 16px;
+    }
+
+    .form-row {
+        display: flex;
+        gap: 12px;
+
+        input,
+        select {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            flex: 1;
+        }
+
+        .btn-save {
+            background: #2ecc71;
+            color: white;
+            border: none;
+            padding: 8px 24px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+    }
+}
+
+table {
+    width: 100%;
+    background: white;
+    border-collapse: collapse;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+    th,
+    td {
+        padding: 12px 16px;
+        text-align: left;
+        border-bottom: 1px solid #eee;
+    }
+
+    th {
+        background: #f8f9fa;
+        font-weight: 500;
+    }
+}
+
+.role-badge {
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+
+    &.admin {
+        background: #e8f5e9;
+        color: #2e7d32;
+    }
+
+    &.user {
+        background: #e3f2fd;
+        color: #1565c0;
+    }
+
+    &.manager {
+        background: #fff3e0;
+        color: #ef6c00;
+    }
+}
+
+.btn-delete {
+    padding: 4px 8px;
+    background: #fee;
+    color: #c62828;
+    border: 1px solid #ffcdd2;
+    border-radius: 4px;
+    cursor: pointer;
+
+    &:hover {
+        background: #ffebee;
+    }
+}
